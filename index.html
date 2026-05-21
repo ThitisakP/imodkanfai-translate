@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Meet Imodkanfai, a stunning interactive cyberpunk AI companion. Adjust voice parameters, hear Imodkanfai speak, and interact with the premium audio-visualizer dashboard.">
+    <title>Imodkanfai - Interactive Cyberpunk AI Companion</title>
+    <!-- Google Fonts: Space Grotesk and Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Cyberpunk Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- PWA Support -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#06040a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="assets/character.png">
+    <!-- Inline Real-Time JS Error Catcher -->
+    <script>
+        window.onerror = function(message, source, lineno, colno, error) {
+            const consoleLogs = document.getElementById("consoleLogs");
+            if (consoleLogs) {
+                const line = document.createElement("div");
+                line.className = "log-line warning";
+                line.style.color = "#ff007f";
+                line.innerHTML = `> [SYS_FATAL_ERROR]: ${message} (Line: ${lineno})`;
+                consoleLogs.appendChild(line);
+            }
+            return false;
+        };
+    </script>
+</head>
+<body>
+    <!-- Animated Cyber Grid Background -->
+    <div class="cyber-grid" id="cyberGrid"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <main class="app-container">
+        <!-- Main Interactive Companion Card -->
+        <section class="companion-card" id="companionCard">
+            <!-- Glass Header / Tech Badges -->
+            <header class="card-header">
+                <div class="status-indicator">
+                    <span class="status-dot pulsing"></span>
+                    <span class="status-text">CORE ONLINE</span>
+                </div>
+                <div class="sys-badge">LINK: SECURE</div>
+            </header>
+
+            <!-- Interactive Speech Bubble -->
+            <div class="speech-bubble-container" id="speechBubbleContainer">
+                <div class="speech-bubble" id="speechBubble">
+                    <p class="speech-text" id="speechText">System initialized. Click the terminal button below or click me to start.</p>
+                    <span class="speech-cursor" id="speechCursor"></span>
+                </div>
+            </div>
+
+            <!-- Glowing Avatar Frame -->
+            <div class="avatar-frame-wrapper">
+                <div class="avatar-frame" id="avatarFrame">
+                    <img src="assets/character.png" alt="Imodkanfai AI Companion" class="character-image" id="characterImage">
+                    <div class="hologram-overlay"></div>
+                    <div class="scanline"></div>
+                </div>
+            </div>
+
+            <!-- Character Profile -->
+            <div class="character-info">
+                <h1 class="character-name">IMODKANFAI</h1>
+                <p class="character-tag">NEURAL SYNAPSE MODEL v3.5</p>
+            </div>
+
+            <!-- Dynamic Audio Visualizer Waves -->
+            <div class="visualizer-container" id="visualizerContainer">
+                <div class="visualizer-bar bar-1"></div>
+                <div class="visualizer-bar bar-2"></div>
+                <div class="visualizer-bar bar-3"></div>
+                <div class="visualizer-bar bar-4"></div>
+                <div class="visualizer-bar bar-5"></div>
+                <div class="visualizer-bar bar-6"></div>
+                <div class="visualizer-bar bar-7"></div>
+                <div class="visualizer-bar bar-8"></div>
+                <div class="visualizer-bar bar-9"></div>
+                <div class="visualizer-bar bar-10"></div>
+                <div class="visualizer-bar bar-11"></div>
+                <div class="visualizer-bar bar-12"></div>
+            </div>
+        </section>
+
+        <!-- Glass Control Panel -->
+        <section class="control-panel" id="controlPanel">
+            <h2 class="panel-title"><i class="fa-solid fa-sliders"></i> Vocal Configuration</h2>
+            
+            <!-- Voice Selector -->
+            <div class="control-group">
+                <label for="voiceSelect" class="control-label">
+                    <span>Voice Module</span>
+                    <span class="label-info">Select active neural speech synthesizer</span>
+                </label>
+                <div class="select-wrapper">
+                    <select id="voiceSelect" class="voice-dropdown">
+                        <!-- Populated by JS -->
+                        <option value="">Loading system neural voices...</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                </div>
+            </div>
+
+            <!-- Speed & Pitch Sliders -->
+            <div class="sliders-row">
+                <div class="control-group half-width">
+                    <label for="rateSlider" class="control-label">
+                        <span>Speed</span>
+                        <span class="val-display" id="rateVal">1.0x</span>
+                    </label>
+                    <input type="range" id="rateSlider" class="cyber-slider" min="0.5" max="2" step="0.1" value="1">
+                </div>
+
+                <div class="control-group half-width">
+                    <label for="pitchSlider" class="control-label">
+                        <span>Pitch</span>
+                        <span class="val-display" id="pitchVal">1.0</span>
+                    </label>
+                    <input type="range" id="pitchSlider" class="cyber-slider" min="0.5" max="2" step="0.1" value="1">
+                </div>
+            </div>
+
+            <!-- Language Selector -->
+            <div class="control-group">
+                <label class="control-label">
+                    <span>Language Core</span>
+                    <span class="label-info">Filter system speech engines</span>
+                </label>
+                <div class="language-tabs">
+                    <button type="button" class="lang-tab active" data-lang="en" id="langTabEn">
+                        <span class="lang-code">EN</span>
+                        <span class="lang-name">English</span>
+                    </button>
+                    <button type="button" class="lang-tab" data-lang="th" id="langTabTh">
+                        <span class="lang-code">TH</span>
+                        <span class="lang-name">ภาษาไทย</span>
+                    </button>
+                    <button type="button" class="lang-tab" data-lang="zh" id="langTabZh">
+                        <span class="lang-code">ZH</span>
+                        <span class="lang-name">中文</span>
+                    </button>
+                    <button type="button" class="lang-tab" data-lang="ja" id="langTabJa">
+                        <span class="lang-code">JA</span>
+                        <span class="lang-name">日本語</span>
+                    </button>
+                    <button type="button" class="lang-tab" data-lang="fr" id="langTabFr">
+                        <span class="lang-code">FR</span>
+                        <span class="lang-name">Français</span>
+                    </button>
+                    <button type="button" class="lang-tab" data-lang="ko" id="langTabKo">
+                        <span class="lang-code">KO</span>
+                        <span class="lang-name">한국어</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Custom Dialogue Input -->
+            <div class="control-group">
+                <label for="customDialogue" class="control-label">
+                    <span>Vocal Telemetry (Custom Text)</span>
+                    <span class="label-display" id="charCounter">0 / 100</span>
+                </label>
+                <div class="textarea-wrapper">
+                    <textarea id="customDialogue" class="cyber-textarea" placeholder="Type custom vocalization..." maxlength="100" aria-label="Custom vocalization text"></textarea>
+                    <div class="textarea-border-glow"></div>
+                </div>
+            </div>
+
+            <!-- Dynamic Action Trigger Button -->
+            <button class="speak-btn" id="speakBtn" aria-label="Trigger Imodkanfai speech greeting">
+                <span class="btn-glow-layer"></span>
+                <span class="btn-text-content">
+                    <i class="fa-solid fa-satellite-dish animate-icon"></i>
+                    TRANSMIT VOCALIZATION
+                </span>
+            </button>
+
+            <!-- Console Log Panel -->
+            <div class="console-panel">
+                <div class="console-header">
+                    <span>SYS_LOGS</span>
+                    <span class="pulse-dot green"></span>
+                </div>
+                <div class="console-body" id="consoleLogs">
+                    <div class="log-line">> Connection established with IMODKANFAI core.</div>
+                    <div class="log-line">> Audio engine status: READY</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- UI Audio Elements (Optional / SFX) -->
+    <audio id="clickSfx" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-84.wav" preload="auto"></audio>
+    <audio id="initializeSfx" src="https://assets.mixkit.co/active_storage/sfx/2019/2019-84.wav" preload="auto"></audio>
+
+    <script src="app.js"></script>
+</body>
+</html>

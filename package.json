@@ -1,0 +1,42 @@
+{
+  "name": "imodkanfai-companion",
+  "version": "1.0.0",
+  "description": "Imodkanfai - Interactive Cyberpunk AI Companion",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "package": "electron-packager . Imodkanfai --platform=win32 --arch=x64 --out=dist --overwrite --asar",
+    "build-installer": "electron-builder --win --x64"
+  },
+  "keywords": [
+    "cyberpunk",
+    "ai",
+    "companion"
+  ],
+  "author": "Imodkanfai Core Team",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3",
+    "electron-packager": "^17.1.2"
+  },
+  "build": {
+    "appId": "com.imodkanfai.companion",
+    "productName": "Imodkanfai Cyberpunk Companion",
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Imodkanfai Companion"
+    },
+    "directories": {
+      "output": "dist-installer"
+    }
+  }
+}
